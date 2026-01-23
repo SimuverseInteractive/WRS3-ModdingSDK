@@ -1,0 +1,95 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.4",
+	"Category": "",
+	"Description": "",
+	"Modules": [
+		{
+			"Name": "SimuverseUnreal",
+			"Type": "Runtime",
+			"LoadingPhase": "PostDefault",
+			"AdditionalDependencies": [
+				"Engine",
+				"CoreUObject",
+				"SimuverseRail",
+				"AudioCapture"
+			]
+		},
+		{
+			"Name": "SimuverseUnrealEditor",
+			"Type": "Editor",
+			"LoadingPhase": "PostEngineInit",
+			"AdditionalDependencies": [
+				"Engine",
+				"ComponentVisualizers",
+				"Blutility",
+				"CoreUObject",
+				"SimuverseRailEditor",
+				"SimuverseUnreal"
+			]
+		},
+		{
+			"Name": "UnrealBaseGame",
+			"Type": "Runtime",
+			"LoadingPhase": "PostDefault",
+			"AdditionalDependencies": [
+				"Engine",
+				"CoreUObject"
+			]
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "AsyncLoadingScreen",
+			"Enabled": true,
+			"MarketplaceURL": "com.epicgames.launcher://ue/marketplace/product/01f39767dc6b4290877f38365787cbf8"
+		},
+		{
+			"Name": "Simuverse_Alpine",
+			"Enabled": true
+		},
+		{
+			"Name": "Simuverse_City",
+			"Enabled": true
+		},
+		{
+			"Name": "Simuverse_Rail",
+			"Enabled": true
+		},
+		{
+			"Name": "Simuverse_Ropeway",
+			"Enabled": true
+		},
+		{
+			"Name": "Simuverse_Vegetation",
+			"Enabled": true
+		},
+		{
+			"Name": "WRS3_Core",
+			"Enabled": true
+		},
+		{
+			"Name": "WRS3_PreProduction",
+			"Enabled": true
+		},
+		{
+			"Name": "PCG",
+			"Enabled": true
+		},
+		{
+			"Name": "PCGExternalDataInterop",
+			"Enabled": true
+		},
+		{
+			"Name": "PCGGeometryScriptInterop",
+			"Enabled": true
+		},
+		{
+			"Name": "WRS3_SampleModMap",
+			"Enabled": true
+		}
+	],
+	"TargetPlatforms": [
+		"Windows"
+	]
+}

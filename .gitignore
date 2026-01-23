@@ -1,0 +1,7 @@
+/Build/
+/Intermediate/
+/Output/
+/Mount/
+/DerivedDataCache/
+**/Saved/
+**/.vscode/
