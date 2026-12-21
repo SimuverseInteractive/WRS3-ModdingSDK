@@ -1,0 +1,18 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "WRS3_SampleSnowballCannon",
+	"Description": "Sample mod: placeable snowball cannon (shop placeable + interactable)",
+	"Category": "Other",
+	"CreatedBy": "Simuverse GmbH",
+	"CreatedByURL": "https://www.simuverse.at",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"EnabledByDefault": true
+}

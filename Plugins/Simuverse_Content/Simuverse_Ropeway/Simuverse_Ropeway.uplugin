@@ -15,6 +15,30 @@
 	"IsExperimentalVersion": false,
 	"Installed": false,
 	"EnabledByDefault": false,
-	"Modules": [],
-	"Plugins": []
+	"Modules": [
+		{
+			"Name": "SimuverseRopeway",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "SimuverseRopewayEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "UnrealLuaJIT",
+			"Enabled": true
+		},
+		{
+			"Name": "SimuverseNet",
+			"Enabled": true
+		},
+		{
+			"Name": "ProceduralMeshComponent",
+			"Enabled": true
+		}
+	]
 }

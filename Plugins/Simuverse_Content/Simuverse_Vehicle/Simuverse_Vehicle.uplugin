@@ -1,0 +1,47 @@
+{
+	"FileVersion": 3,
+	"FriendlyName": "Simuverse_Vehicle",
+	"Version": 1.0,
+	"VersionName": "1.0",
+	"Description": "Content for Simuverse_Vehicle",
+	"Category": "Other",
+	"CreatedBy": "Simuverse GmbH",
+	"CreatedByURL": "https://www.simuverse.at",
+	"EnabledByDefault": false,
+	"CanContainContent": true,
+
+	"Modules": [
+		{
+			"Name": "SimuverseVehicle",
+			"Type": "Runtime",
+			"LoadingPhase": "PostDefault",
+			"AdditionalDependencies": [
+				"Engine",
+				"Landscape",
+				"CoreUObject",
+				"AIModule",
+				"ChaosVehiclesPlugin"
+			]
+		},
+        {
+            "Name": "SimuverseVehicleEditor",
+            "Type": "UncookedOnly",
+            "LoadingPhase": "PreDefault"
+        }
+	],
+	"LocalizationTargets": [],
+	"Plugins": [
+		{
+			"Name": "SimuverseNet",
+			"Enabled": true
+		},
+		{
+			"Name": "UnrealLuaJIT",
+			"Enabled": true
+		},
+		{
+			"Name": "ChaosVehiclesPlugin",
+			"Enabled": true
+		}
+	]
+}

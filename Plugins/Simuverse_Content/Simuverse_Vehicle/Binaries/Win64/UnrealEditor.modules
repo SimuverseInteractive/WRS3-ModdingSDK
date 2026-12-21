@@ -1,0 +1,8 @@
+{
+	"BuildId": "47537391",
+	"Modules": 
+	{
+		"SimuverseVehicle": "UnrealEditor-SimuverseVehicle.dll",
+		"SimuverseVehicleEditor": "UnrealEditor-SimuverseVehicleEditor.dll"
+	}
+}

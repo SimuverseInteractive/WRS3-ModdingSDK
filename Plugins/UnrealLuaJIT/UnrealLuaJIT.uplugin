@@ -8,7 +8,7 @@
 	"Category" : "Online Platform",
 	"CreatedBy" : "Simuverse GmbH",
 	"CreatedByURL" : "https://www.simuverse.at",
-	"EnabledByDefault" : false,
+	"EnabledByDefault" : true,
 
 	"Modules": [
 		{
@@ -19,7 +19,9 @@
 			[
 				"Win64",
 				"Mac",
-				"Linux"
+				"Linux",
+				"PS5",
+				"XSX"
 			]
 		},
 		{
@@ -43,13 +45,6 @@
 			]
 		},
 		{
-			"Name": "Steamworks",
-			"Enabled": true,
-			"PlatformAllowList": [
-				"Win64"
-			]
-		},
-		{
 			"Name": "AudioCapture",
 			"Enabled": true,
 			"PlatformAllowList": [
@@ -65,10 +60,6 @@
 			"Enabled": true
 		},
 		{
-			"Name": "GamepadUMGPlugin",
-			"Enabled": true
-		},
-		{
 			"Name": "AsyncLoadingScreen",
 			"Enabled": true
 		},
@@ -78,6 +69,23 @@
 		},
 		{
 			"Name": "SimuverseModding",
+			"Enabled": true
+		},
+		{
+			"Name": "SimuverseUtility",
+			"Enabled": true
+		},
+		{
+			"Name": "OnlineSubsystem",
+			"Enabled": true,
+			"PlatformAllowList": [
+				"Win64",
+				"PS5",
+				"XSX"
+			]
+		},
+		{
+			"Name": "SimuversePlatformUtils",
 			"Enabled": true
 		}
 	]

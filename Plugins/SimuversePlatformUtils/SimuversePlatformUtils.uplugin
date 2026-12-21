@@ -1,0 +1,36 @@
+{
+	"FileVersion": 1,
+	"FriendlyName": "SimuversePlatformUtils",
+	"Version": 1.0,
+	"VersionName": "1.0",
+	"Description": "Platform utilities for Simuverse",
+	"Category": "Online Platform",
+	"CreatedBy": "Simuverse GmbH",
+	"CreatedByURL": "https://www.simuverse.at",
+	"EnabledByDefault": false,
+
+	"Modules": [
+		{
+			"Name": "SimuversePlatformUtils",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64",
+				"PS5",
+				"XSX"
+			]
+		}
+	],
+	"LocalizationTargets": [],
+	"Plugins": [
+		{
+			"Name": "OnlineSubsystem",
+			"Enabled": true,
+			"PlatformAllowList": [
+				"Win64",
+				"PS5",
+				"XSX"
+			]
+		}
+	]
+}

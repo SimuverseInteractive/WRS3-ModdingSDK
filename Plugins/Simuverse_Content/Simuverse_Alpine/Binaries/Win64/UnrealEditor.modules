@@ -1,0 +1,8 @@
+{
+	"BuildId": "47537391",
+	"Modules": 
+	{
+		"SnowSystem": "UnrealEditor-SnowSystem.dll",
+		"SnowSystemEditor": "UnrealEditor-SnowSystemEditor.dll"
+	}
+}

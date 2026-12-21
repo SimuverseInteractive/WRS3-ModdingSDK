@@ -1,0 +1,8 @@
+{
+	"BuildId": "47537391",
+	"Modules": 
+	{
+		"SimuverseRopeway": "UnrealEditor-SimuverseRopeway.dll",
+		"SimuverseRopewayEditor": "UnrealEditor-SimuverseRopewayEditor.dll"
+	}
+}

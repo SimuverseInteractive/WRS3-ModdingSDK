@@ -14,5 +14,39 @@
 	"IsBetaVersion": false,
 	"IsExperimentalVersion": false,
 	"Installed": false,
-	"EnabledByDefault": false
+	"EnabledByDefault": false,
+	"Modules": [
+		{
+			"Name": "SnowSystem",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+		"Name": "SnowSystemEditor",
+		"Type": "Editor",
+		"LoadingPhase": "Default"
+	}
+],
+"Plugins": [
+	{
+		"Name": "UnrealLuaJIT",
+		"Enabled": true
+	},
+	{
+		"Name": "SimuverseNet",
+		"Enabled": true
+	},
+	{
+		"Name": "SimuverseUtility",
+		"Enabled": true
+	},
+	{
+		"Name": "ProceduralMeshComponent",
+		"Enabled": true
+	},
+    {
+      "Name" : "Simuverse_Vehicle",
+      "Enabled": true
+    }
+]
 }

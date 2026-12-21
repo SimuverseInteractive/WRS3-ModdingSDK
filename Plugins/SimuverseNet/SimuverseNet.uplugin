@@ -1,0 +1,50 @@
+{
+	"FileVersion" : 1,
+	
+	"FriendlyName" : "SimuverseNet",
+	"Version" : 1.0,
+	"VersionName" : "1.0",
+	"Description" : "Simuverse Networking API",
+	"Category" : "Online Platform",
+	"CreatedBy" : "Simuverse GmbH",
+	"CreatedByURL" : "https://www.simuverse.at",
+	"EnabledByDefault" : false,
+	"CanContainContent" : true,
+	
+
+	"Modules": [
+		{
+			"Name": "SimuverseNet",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"PlatformAllowList" :
+			[
+				"Win64",
+				"PS5",
+				"XSX"
+			]
+		},
+	],
+	"LocalizationTargets": [],
+	"Plugins": [
+		{
+			"Name": "UnrealLuaJIT",
+			"Enabled": true,
+			"PlatformAllowList": [
+				"Win64",
+				"PS5",
+				"XSX"
+			]
+		},
+		{
+			"Name": "OnlineSubsystem",
+			"Enabled": true,
+			"PlatformAllowList": [
+				"Win64",
+				"PS5",
+				"XSX"
+			]
+		}
+	]
+
+}

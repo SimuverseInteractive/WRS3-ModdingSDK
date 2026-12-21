@@ -1,9 +1,9 @@
 @echo off
 setlocal enabledelayedexpansion
 
-if not defined DLC_NAME set DLC_NAME=Simuverse_ModTemplate23
+if not defined DLC_NAME set DLC_NAME=Simuverse_ModTemplate
 if not defined LEVEL_PATH set LEVEL_PATH=
-if not defined ENGINE_ROOT set ENGINE_ROOT=C:\Program Files\Epic Games\UE_5.4
+if not defined ENGINE_ROOT set ENGINE_ROOT=C:\Program Files\Epic Games\UE_5.7
 
 echo:
 echo === Building mod "%DLC_NAME%" using engine "%ENGINE_ROOT%"...
@@ -40,20 +40,31 @@ rem Lua Import
 "%ENGINE_ROOT%/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "%CD%/WRS3.uproject" -run=ImportAssets -AllowCommandletRendering -nosourcecontrol -replaceexisting -unattended -importSettings="%CD%/Plugins/UnrealLuaJIT/luaImport.json"
 
 rem Build Mod
-call "%ENGINE_ROOT%/Engine/Build/BatchFiles/RunUAT.bat" BuildCookRun -project="%CD%/WRS3.uproject" -platform=Win64 -configuration=Shipping -build -skipbuild -cook -stage -dlcname=%DLC_NAME% -basedonreleaseversion=1.0 -DLCIncludeEngineContent
+call "%ENGINE_ROOT%/Engine/Build/BatchFiles/RunUAT.bat" BuildCookRun -project="%CD%/WRS3.uproject" -platform=Win64 -configuration=Shipping -build -skipbuild -cook -stage -dlcname=%DLC_NAME% -basedonreleaseversion=1.0
 
 rem Copy Movies
 xcopy "%CD%\Plugins\WRS_Extern\%DLC_NAME%\Content\Movies" "%CD%\Plugins\WRS_Extern\%DLC_NAME%\Saved\Cooked\Windows\WRS3\Plugins\WRS_Extern\%DLC_NAME%\Content\Movies" /E /I /Y
 
 rem Package Mod
-call "%ENGINE_ROOT%/Engine/Build/BatchFiles/RunUAT.bat" BuildCookRun -project="%CD%/WRS3.uproject" -platform=Win64 -configuration=Shipping -build -skipbuild -cook -skipcook -stage -skipstage -pak -package -archive -archivedirectory="%CD%/Output" -dlcname=%DLC_NAME% -basedonreleaseversion=1.0 -DLCIncludeEngineContent
+call "%ENGINE_ROOT%/Engine/Build/BatchFiles/RunUAT.bat" BuildCookRun -project="%CD%/WRS3.uproject" -platform=Win64 -configuration=Shipping -build -skipbuild -cook -skipcook -stage -skipstage -pak -package -archive -archivedirectory="%CD%/Output" -dlcname=%DLC_NAME% -basedonreleaseversion=1.0
 set ARCHIVE_PAK=%CD%\Output\Windows\WRS3\Plugins\WRS_Extern\%DLC_NAME%\Content\Paks\Windows\%DLC_NAME%WRS3-Windows.pak
 if exist "%ARCHIVE_PAK%" (
     set SUCCESS=1
 )
 
+rem Finish Mod
+if defined PAK_VERSION (
+	set OUTPUT_PAK=%CD%\Output\%DLC_NAME%_v%PAK_VERSION%.pak
+) else (
+	set OUTPUT_PAK=%CD%\Output\%DLC_NAME%.pak
+)
+move "%ARCHIVE_PAK%" "%OUTPUT_PAK%"
+if not defined PAK_VERSION (
+	echo:
+    echo === WARNING: Build the mod from within the editor. The mod could not be versioned and will not load. ===
+)
+
 rem Clean Up
-move "%ARCHIVE_PAK%" "%CD%\Output\%DLC_NAME%.pak"
 rmdir /s /q "%CD%\Output\Windows"
 rmdir /s /q "%CD%\Plugins\WRS_Extern\%DLC_NAME%\Content\Lua"
 rmdir /s /q "%CD%\Plugins\WRS_Extern\%DLC_NAME%\Saved"
@@ -63,7 +74,7 @@ del "%CD%\Plugins\UnrealLuaJIT\luaImport.json"
 
 echo:
 if %SUCCESS% equ 1 (
-    echo === Mod has been built: "%CD%\Output\%DLC_NAME%.pak" ===
+    echo === Mod has been built: "%OUTPUT_PAK%" ===
 ) else (
     echo === Error while building mod "%DLC_NAME%". ===
 )
